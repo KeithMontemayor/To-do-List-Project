@@ -1,104 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f5f2">
-  <title>To do list</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Daylist home">
-        <span class="brand-mark" aria-hidden="true">✓</span>
-        <span>daylist</span>
-      </a>
-      <span class="today">YOUR PERSONAL SPACE</span>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f2" />
+    <title>To do list</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylist home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>daylist</span>
+        </a>
+      </header>
 
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">TUESDAY, DECEMBER 1</p>
-      <h1 id="page-title">Make today count<span>.</span></h1>
-      <p class="subtitle">A little progress adds up. What would you like to get done?</p>
-    </section>
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Make today count<span>.</span></h1>
+        <p class="subtitle">What would you like to get done?</p>
+      </section>
 
-    <section class="task-panel" aria-label="Your tasks">
-      <form class="task-form">
-        <label class="sr-only" for="new-task">Add a task</label>
-        <input id="new-task" name="task" type="text" placeholder="Add a task to your list..." autocomplete="off">
-        <button class="add-button" type="button" aria-label="Add task">+</button>
-      </form>
+      <section class="task-panel" aria-label="Your tasks">
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="new-task">Add a task</label>
+          <input
+            id="new-task"
+            name="task"
+            type="text"
+            placeholder="Add a task to your list..."
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+          <button class="add-button" type="submit" aria-label="Add task">
+            +
+          </button>
+        </form>
+        <p
+          class="task-notice"
+          id="task-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
 
-      <div class="list-heading">
-        <div>
-          <h2>My tasks <span class="task-count">4</span></h2>
-          <p>You've got this.</p>
+        <div class="list-heading">
+          <div>
+            <h2>My tasks <span class="task-count">4</span></h2>
+            <p class="task-summary">You've got this.</p>
+          </div>
+          <div class="filters" aria-label="Task filters">
+            <button
+              class="filter active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="active"
+              aria-pressed="false"
+            >
+              Active
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="done"
+              aria-pressed="false"
+            >
+              Done
+            </button>
+          </div>
         </div>
-        <div class="filters" aria-label="Task filters">
-          <button class="filter active" type="button">All</button>
-          <button class="filter" type="button">Active</button>
-          <button class="filter" type="button">Done</button>
-        </div>
-      </div>
 
-      <ul class="task-list">
-        <li class="task-item">
-          <label class="task-label">
-            <input type="checkbox" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <span class="task-copy">
-              <span class="task-name">Send the project proposal</span>
-              <span class="task-meta">WORK</span>
-            </span>
-          </label>
-          <button class="delete-button" type="button" aria-label="Delete Send the project proposal">×</button>
-        </li>
-        <li class="task-item">
-          <label class="task-label">
-            <input type="checkbox">
-            <span class="custom-check" aria-hidden="true"></span>
-            <span class="task-copy">
-              <span class="task-name">Pick up groceries for dinner</span>
-              <span class="task-meta">PERSONAL</span>
-            </span>
-          </label>
-          <button class="delete-button" type="button" aria-label="Delete Pick up groceries for dinner">×</button>
-        </li>
-        <li class="task-item">
-          <label class="task-label">
-            <input type="checkbox">
-            <span class="custom-check" aria-hidden="true"></span>
-            <span class="task-copy">
-              <span class="task-name">Read a few chapters</span>
-              <span class="task-meta">PERSONAL</span>
-            </span>
-          </label>
-          <button class="delete-button" type="button" aria-label="Delete Read a few chapters">×</button>
-        </li>
-        <li class="task-item">
-          <label class="task-label">
-            <input type="checkbox" checked>
-            <span class="custom-check" aria-hidden="true"></span>
-            <span class="task-copy">
-              <span class="task-name">Take the dog for a walk</span>
-              <span class="task-meta">PERSONAL</span>
-            </span>
-          </label>
-          <button class="delete-button" type="button" aria-label="Delete Take the dog for a walk">×</button>
-        </li>
-      </ul>
+        <ul class="task-list">
+          <li class="task-item">
+            <label class="task-label">
+              <input type="checkbox" checked />
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-copy">
+                <span class="task-name">Send the project proposal</span>
+                <span class="task-meta">WORK</span>
+              </span>
+            </label>
+            <button
+              class="delete-button"
+              type="button"
+              aria-label="Delete Send the project proposal"
+            >
+              ×
+            </button>
+          </li>
+          <li class="task-item">
+            <label class="task-label">
+              <input type="checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-copy">
+                <span class="task-name">Pick up groceries for dinner</span>
+                <span class="task-meta">PERSONAL</span>
+              </span>
+            </label>
+            <button
+              class="delete-button"
+              type="button"
+              aria-label="Delete Pick up groceries for dinner"
+            >
+              ×
+            </button>
+          </li>
+          <li class="task-item">
+            <label class="task-label">
+              <input type="checkbox" />
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-copy">
+                <span class="task-name">Read a few chapters</span>
+                <span class="task-meta">PERSONAL</span>
+              </span>
+            </label>
+            <button
+              class="delete-button"
+              type="button"
+              aria-label="Delete Read a few chapters"
+            >
+              ×
+            </button>
+          </li>
+          <li class="task-item">
+            <label class="task-label">
+              <input type="checkbox" checked />
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-copy">
+                <span class="task-name">Take the dog for a walk</span>
+                <span class="task-meta">PERSONAL</span>
+              </span>
+            </label>
+            <button
+              class="delete-button"
+              type="button"
+              aria-label="Delete Take the dog for a walk"
+            >
+              ×
+            </button>
+          </li>
+        </ul>
 
-      <footer class="list-footer">
-        <span>2 tasks left for today</span>
-        <span class="progress-label">2 OF 4 DONE</span>
-        <div class="progress-track" role="img" aria-label="50 percent of tasks completed">
-          <span class="progress-fill"></span>
-        </div>
-      </footer>
-    </section>
+        <footer class="list-footer">
+          <span class="remaining-count">2 tasks left for today</span>
+          <span class="progress-label">2 OF 4 DONE</span>
+          <div
+            class="progress-track"
+            role="img"
+            aria-label="50 percent of tasks completed"
+          >
+            <span class="progress-fill"></span>
+          </div>
+        </footer>
+      </section>
 
-    <p class="closing-note">One thing at a time. <span aria-hidden="true">✦</span></p>
-  </main>
-</body>
+      <p class="closing-note">
+        One thing at a time. <span aria-hidden="true">✦</span>
+      </p>
+    </main>
+  </body>
 </html>
